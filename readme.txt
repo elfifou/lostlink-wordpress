@@ -1,6 +1,6 @@
 === Lostlink – 404 Monitor & Smart Redirects ===
 Contributors: elfifou
-Tags: 404, redirect, 301, broken links, seo
+Tags: 404, redirect, broken links, 404 log, 301
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Finds the broken URLs that cost you visitors, ranks them by priority and fixes them with the right 301 redirect in one click.
+Monitors 404 errors, ranks the broken links that cost you visitors by priority, and fixes them with the right 301 redirect in one click.
 
 == Description ==
 

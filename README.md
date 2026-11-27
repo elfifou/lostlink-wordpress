@@ -2,6 +2,9 @@
 
 # Lostlink – 404 Monitor & Smart Redirects
 
+[![WordPress.org](https://img.shields.io/wordpress/plugin/v/lostlink?label=WordPress.org)](https://wordpress.org/plugins/lostlink/)
+[![Active installs](https://img.shields.io/wordpress/plugin/installs/lostlink)](https://wordpress.org/plugins/lostlink/advanced/)
+[![Rating](https://img.shields.io/wordpress/plugin/rating/lostlink)](https://wordpress.org/support/plugin/lostlink/reviews/)
 [![CI](https://github.com/elfifou/lostlink-wordpress/actions/workflows/ci.yml/badge.svg)](https://github.com/elfifou/lostlink-wordpress/actions/workflows/ci.yml)
 ![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
 ![WordPress 6.5+](https://img.shields.io/badge/WordPress-6.5%2B-21759b)
@@ -14,6 +17,8 @@ A WordPress plugin that finds the broken URLs that cost you visitors, ranks them
 - Ranks the broken URLs by priority (Critical, High, Medium, Low) on a dashboard in Tools > Lostlink.
 - Suggests the closest published content as the redirect target, and creates the redirect in the Redirection plugin or in its own built-in redirects.
 - Supports Polylang, WP-CLI, and imports the 404 log of Redirection.
+
+**Install it from WordPress.org: [wordpress.org/plugins/lostlink](https://wordpress.org/plugins/lostlink/)** (or search for "Lostlink" in Plugins > Add New Plugin).
 
 The full description, FAQ and changelog are in [readme.txt](readme.txt), the WordPress.org readme.
 
