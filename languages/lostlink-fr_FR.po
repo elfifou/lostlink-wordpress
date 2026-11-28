@@ -578,11 +578,11 @@ msgstr "Une redirection existe déjà pour cette URL."
 msgid "Unable to save the redirect."
 msgstr "Impossible d’enregistrer la redirection."
 
-#: includes/class-redirection-backend.php:38
+#: includes/class-redirection-backend.php:42
 msgid "Redirection plugin"
 msgstr "Extension Redirection"
 
-#: includes/class-redirection-backend.php:100
+#: includes/class-redirection-backend.php:104
 msgid "The Redirection plugin is not set up: complete its setup first."
 msgstr "L’extension Redirection n’est pas configurée : terminez d’abord sa configuration."
 
@@ -833,3 +833,8 @@ msgstr "Repère les URL cassées qui vous font perdre des visiteurs, les classe 
 #: includes/class-admin.php:107
 msgid "When you visit an address of this site that does not exist (a \"404\" error), this address, the date and the address of the page you came from, if your browser sends it, are recorded to find and fix the broken links. No IP address, browser identifier or cookie is recorded. The addresses of the pages you came from are deleted after 90 days without a new visit, unless the site settings say otherwise."
 msgstr "Lorsque vous visitez une adresse de ce site qui n’existe pas (une erreur « 404 »), cette adresse, la date et l’adresse de la page d’où vous venez, si votre navigateur l’envoie, sont enregistrées pour trouver et corriger les liens cassés. Aucune adresse IP, aucun identifiant de navigateur ni aucun cookie n’est enregistré. Les adresses des pages d’où vous venez sont supprimées après 90 jours sans nouvelle visite, sauf réglage contraire du site."
+
+#. Plugin URI of the plugin
+#: lostlink.php
+msgid "https://github.com/elfifou/lostlink-wordpress"
+msgstr "https://github.com/elfifou/lostlink-wordpress"

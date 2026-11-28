@@ -47,6 +47,42 @@ class Test_Redirection_Backend extends WP_UnitTestCase {
 		$this->assertNull( $this->backend->find_target( '/other' ) );
 	}
 
+	public function test_paths_in_a_subdirectory_install() {
+		update_option( 'home', 'http://example.org/blog' );
+
+		// Redirection matches and redirects with the path on the server.
+		$this->assertTrue( $this->backend->create( '/old-page', '/new-page/?a=1', 301 ) );
+		$item = Red_Item::get_for_matched_url( '/blog/old-page' )[0];
+		$this->assertSame( '/blog/old-page', $item->get_url() );
+		$this->assertSame( '/blog/new-page/?a=1', $item->get_action_data() );
+		$this->assertSame( '/new-page/?a=1', $this->backend->find_target( '/old-page' ) );
+		$this->assertTrue( $this->backend->create( '/external', 'https://other.example/x', 301 ) );
+		$this->assertSame( 'https://other.example/x', $this->backend->find_target( '/external' ) );
+
+		// Targets written in Redirection: the home itself, a path outside the site.
+		Red_Item::create(
+			array(
+				'url'         => '/blog/to-home',
+				'action_data' => array( 'url' => '/blog' ),
+				'action_type' => 'url',
+				'match_type'  => 'url',
+				'group_id'    => 1,
+			)
+		);
+		Red_Item::create(
+			array(
+				'url'         => '/blog/to-shop',
+				'action_data' => array( 'url' => '/blogshop/x' ),
+				'action_type' => 'url',
+				'match_type'  => 'url',
+				'group_id'    => 1,
+			)
+		);
+		$this->assertSame( '/', $this->backend->find_target( '/to-home' ) );
+		$this->assertSame( 'http://example.org/blogshop/x', $this->backend->find_target( '/to-shop' ) );
+		$this->assertNull( Redirect_Service::internal_path( (string) $this->backend->find_target( '/to-shop' ) ) );
+	}
+
 	public function test_create_ignores_case_and_trailing_slash_whatever_the_site_defaults() {
 		// The defaults of the sites where Redirection was installed by an older version.
 		update_option(

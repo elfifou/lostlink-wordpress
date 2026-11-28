@@ -4,7 +4,7 @@ Tags: 404, redirect, broken links, 404 log, 301
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,9 @@ Please don't post it publicly: report it privately from the [Security tab](https
 4. The settings.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed: in a WordPress installed in a subdirectory, the redirects created in the Redirection plugin did not apply. Fix the URLs concerned again: they are back on the dashboard.
 
 = 1.0.0 =
 * First release.

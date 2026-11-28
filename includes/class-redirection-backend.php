@@ -16,6 +16,10 @@ defined( 'ABSPATH' ) || exit;
  * Red_Group classes. Their legacy names work both in its default mode and in
  * its refactored, namespaced mode (REDIRECTION_REFACTOR), which aliases them.
  * Everything Redirection-specific stays in this class.
+ *
+ * Redirection matches and redirects with the full path on the server: in a
+ * subdirectory install (home https://example.com/blog), the path "/old" of
+ * the site is "/blog/old" there. Paths are converted both ways here.
  */
 class Redirection_Backend implements Redirect_Backend {
 
@@ -79,9 +83,9 @@ class Redirection_Backend implements Redirect_Backend {
 			return null;
 		}
 
-		foreach ( \Red_Item::get_for_matched_url( $path ) as $item ) {
+		foreach ( \Red_Item::get_for_matched_url( self::server_path( $path ) ) as $item ) {
 			if ( $item->is_enabled() && ! $item->is_regex() && 'url' === $item->get_match_type() && 'url' === $item->get_action_type() ) {
-				return $item->get_action_data();
+				return self::site_target( $item->get_action_data() );
 			}
 		}
 		return null;
@@ -102,8 +106,8 @@ class Redirection_Backend implements Redirect_Backend {
 
 		$item = \Red_Item::create(
 			array(
-				'url'         => $source,
-				'action_data' => array( 'url' => $target ),
+				'url'         => self::server_path( $source ),
+				'action_data' => array( 'url' => self::server_path( $target ) ),
 				'action_type' => 'url',
 				'action_code' => $status_code,
 				'match_type'  => 'url',
@@ -123,6 +127,42 @@ class Redirection_Backend implements Redirect_Backend {
 			)
 		);
 		return is_wp_error( $item ) ? $item : true;
+	}
+
+	/**
+	 * Returns the path of a URL of the site on the server, for Redirection.
+	 *
+	 * @param string $url A path relative to the site's home, or an absolute URL (unchanged).
+	 */
+	protected static function server_path( string $url ): string {
+		return str_starts_with( $url, '/' ) && ! str_starts_with( $url, '//' ) ? self::home_path() . $url : $url;
+	}
+
+	/**
+	 * Returns a Redirection target relative to the site's home.
+	 *
+	 * A path on the server outside the site's home (another site of the
+	 * domain) becomes an absolute URL, so it is not taken for a path of this site.
+	 *
+	 * @param string $url A path on the server, or an absolute URL (unchanged).
+	 */
+	protected static function site_target( string $url ): string {
+		$home_path = self::home_path();
+		if ( '' === $home_path || ! str_starts_with( $url, '/' ) || str_starts_with( $url, '//' ) ) {
+			return $url;
+		}
+		if ( 1 === preg_match( '#^' . preg_quote( $home_path, '#' ) . '(?=[/?\#]|$)#', $url ) ) {
+			return '/' . ltrim( substr( $url, strlen( $home_path ) ), '/' );
+		}
+		return untrailingslashit( substr( home_url( '/' ), 0, -strlen( $home_path . '/' ) ) ) . $url;
+	}
+
+	/**
+	 * Returns the path of the site's home on the server, without trailing
+	 * slash: "" at the root of the domain, "/blog" in a subdirectory.
+	 */
+	protected static function home_path(): string {
+		return untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
 	}
 
 	/**
